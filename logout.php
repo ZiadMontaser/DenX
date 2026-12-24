@@ -1,9 +1,8 @@
 <?php
-   session_start();
-   unset($_SESSION["username"]);
-   unset($_SESSION["password"]);
-   unset($_SESSION["type"]);
-   
-   echo 'redirecting...';
-   header('Refresh: 2; URL = login.php');
-?>
+require __DIR__ . '/app/bootstrap.php';
+
+start_session();
+$_SESSION = array();
+setcookie(session_name(), '', time() - 3600, '/');
+session_destroy();
+redirect('login.php');

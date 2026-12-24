@@ -1,9 +1,5 @@
 <?php
-   session_start();
-   unset($_SESSION["username"]);
-   unset($_SESSION["password"]);
-   unset($_SESSION["type"]);
-   
-   echo 'redirecting...';
-   header('Refresh: 2; URL = login.php');
-?>
+require __DIR__ . '/app/bootstrap.php';
+
+$user = current_user();
+redirect($user ? home_page($user['type']) : 'login.php');
